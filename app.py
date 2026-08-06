@@ -249,7 +249,8 @@ if uploaded_files and industry:
     names = [c['name'] for c in ranked]
     selected_name = st.selectbox('选择候选人查看雷达图', names)
     idx = names.index(selected_name)
-    fig = draw_radar(np.array(ranked[idx]['scores']), selected_name)
-    st.pyplot(fig)
+        fig = draw_radar(np.array(ranked[idx]['scores']), selected_name)
+    st.plotly_chart(fig, use_container_width=True)
+  
 else:
     st.info('👈 请在左侧上传简历并选择行业')
