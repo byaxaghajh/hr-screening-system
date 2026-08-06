@@ -1,13 +1,9 @@
 import streamlit as st
 from docx import Document
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib import rcParams
 import re
 import pandas as pd
-
-rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
-rcParams['axes.unicode_minus'] = False
+import plotly.graph_objects as go
 
 INDICATORS = ['教育水平', '专业对口度', '公司实力', '职业稳定性',
               '晋升速度', '重大成果', '领导力', '年龄合理性', '情商沟通']
@@ -164,8 +160,6 @@ def topsis(data, w):
     return Dm / (Dp + Dm)
 
 
-import plotly.graph_objects as go
-
 def draw_radar(scores, name):
     fig = go.Figure(data=go.Scatterpolar(
         r=scores.tolist() + [scores[0]],
@@ -249,8 +243,7 @@ if uploaded_files and industry:
     names = [c['name'] for c in ranked]
     selected_name = st.selectbox('选择候选人查看雷达图', names)
     idx = names.index(selected_name)
-        fig = draw_radar(np.array(ranked[idx]['scores']), selected_name)
+    fig = draw_radar(np.array(ranked[idx]['scores']), selected_name)
     st.plotly_chart(fig, use_container_width=True)
-  
 else:
     st.info('👈 请在左侧上传简历并选择行业')
