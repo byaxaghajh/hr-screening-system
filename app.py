@@ -216,10 +216,15 @@ if uploaded_files and industry:
         scores[1] = calc_match(text, industry)
         name = f.name.replace('.docx', '')
         candidates.append({'name': name, 'scores': scores})
-    data = np.array([c['scores'] for c in candidates])
-    w_ent = entropy_weight(data)
-    w = game_weight(user_weights, w_ent)
-    final_scores = topsis(data, w)
+        data = np.array([c['scores'] for c in candidates])
+    if len(candidates) == 1:
+        # 单份简历直接用AHP权重加权求和
+        w = user_weights
+        final_scores = np.array([data[0].dot(w)])
+    else:
+        w_ent = entropy_weight(data)
+        w = game_weight(user_weights, w_ent)
+        final_scores = topsis(data, w)
     ranked = sorted(
         [{'name': c['name'], 'scores': c['scores'], 'total': final_scores[i]}
          for i, c in enumerate(candidates)],
