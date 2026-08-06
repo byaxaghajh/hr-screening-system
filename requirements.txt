@@ -3,3 +3,4 @@ python-docx
 numpy
 matplotlib
 pandas
+plotly
