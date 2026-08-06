@@ -164,17 +164,29 @@ def topsis(data, w):
     return Dm / (Dp + Dm)
 
 
+import plotly.graph_objects as go
+
 def draw_radar(scores, name):
-    angles = np.linspace(0, 2 * np.pi, 9, endpoint=False).tolist()
-    angles += angles[:1]
-    vals = scores.tolist() + [scores[0]]
-    fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
-    ax.plot(angles, vals, 'o-', linewidth=2, color='#3498DB')
-    ax.fill(angles, vals, alpha=0.25, color='#3498DB')
-    ax.set_xticks(angles[:-1])
-    ax.set_xticklabels(INDICATORS, fontsize=10)
-    ax.set_ylim(0, 1)
-    ax.set_title(f'{name} 能力画像', fontsize=14, fontweight='bold', pad=20)
+    fig = go.Figure(data=go.Scatterpolar(
+        r=scores.tolist() + [scores[0]],
+        theta=INDICATORS + [INDICATORS[0]],
+        fill='toself',
+        line_color='#3498DB',
+        fillcolor='rgba(52, 152, 219, 0.25)',
+        line_width=2
+    ))
+    fig.update_layout(
+        polar=dict(
+            radialaxis=dict(range=[0, 1], tickfont_size=10),
+            angularaxis=dict(tickfont_size=11)
+        ),
+        title=f'{name} 能力画像',
+        title_x=0.5,
+        title_font_size=16,
+        showlegend=False,
+        width=600,
+        height=600
+    )
     return fig
 
 
